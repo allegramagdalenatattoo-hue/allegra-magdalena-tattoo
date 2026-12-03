@@ -10,6 +10,7 @@ export default defineConfig({
   vite: {
     define: {
       "import.meta.env.VITE_STATIC_PHOTOS": JSON.stringify(process.env.VERCEL === "1" || process.env.STATIC_PHOTOS === "true" || process.env.VITE_STATIC_PHOTOS === "true" ? "true" : "false"),
+      "import.meta.env.VITE_PHOTOS_MODE": JSON.stringify(process.env.PHOTOS_MODE ?? process.env.VITE_PHOTOS_MODE ?? "live"),
     },
   },
   tanstackStart: {
