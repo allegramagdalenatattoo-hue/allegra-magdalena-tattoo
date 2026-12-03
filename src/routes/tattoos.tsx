@@ -1,3 +1,4 @@
+import { displayTitle } from "@/lib/photo-title";
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { motion } from "motion/react";
@@ -57,7 +58,7 @@ function Tattoos() {
   const items = sortPhotosByNameDescending(photos.length
     ? photos.map((p) => {
         const [placement = "", year = ""] = p.subtitle.split("·").map((s) => s.trim());
-        return { src: p.image_url, title: p.title, placement, year };
+        return { src: p.image_url, title: displayTitle(p.title), placement, year };
       })
     : ITEMS);
   return (
@@ -68,7 +69,7 @@ function Tattoos() {
         </h1>
       </section>
 
-      <PhotoViewer photos={items.map((it) => ({ src: it.src, title: it.title }))}>
+      <PhotoViewer photos={items.map((it) => ({ src: it.src, title: it.title || it.placement || "Tatouage" }))}>
         {(open) => <section className="p-4 md:p-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {items.map((it, i) => (
@@ -81,11 +82,11 @@ function Tattoos() {
               whileHover={{ y: -6 }}
               className="brutal-border bg-paper group"
             >
-              <Button variant="ghost" onClick={() => open(i)} aria-label={`Agrandir ${it.title}`} className="block h-auto w-full rounded-none p-0 hover:bg-paper">
+              <Button variant="ghost" onClick={() => open(i)} aria-label={`Agrandir ${it.title || `tatouage ${i + 1}`}`} className="block h-auto w-full rounded-none p-0 hover:bg-paper">
               <div className="relative overflow-hidden border-b-2 border-ink aspect-[4/5]">
                 <motion.img
                   src={it.src}
-                  alt={`Tatouage fine line ${it.title.toLowerCase()} sur ${it.placement.toLowerCase()} par Allegra Magdalena (${it.year})`}
+                  alt={`Tatouage fine line ${it.title ? it.title.toLowerCase() + " " : ""}sur ${it.placement.toLowerCase()} par Allegra Magdalena (${it.year})`}
                   loading="lazy"
                   width={1024}
                   height={1024}
@@ -100,7 +101,7 @@ function Tattoos() {
               </Button>
               <figcaption className="flex items-baseline justify-between p-4">
                 <div>
-                  <div className="font-display uppercase text-xl leading-none">{it.title}</div>
+                  {it.title && <div className="font-display uppercase text-xl leading-none">{it.title}</div>}
                   <div className="font-mono text-xs opacity-80 mt-1">{it.placement}</div>
                 </div>
                 <div className="font-mono text-xs">{it.year}</div>

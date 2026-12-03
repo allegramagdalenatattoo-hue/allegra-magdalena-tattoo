@@ -1,16 +1,5 @@
-- [x] Retirer les prix et les commandes de réservation des flashs, et masquer les prix de la boutique.
-- [x] Agrandir les photos et naviguer entre elles sur ordinateur et téléphone.
-- [x] Vérifier les galeries et enregistrer les modifications.
-- [x] Ajouter les sept nouvelles sous-catégories aux Flash et à leur gestion Admin.
-- [x] Vérifier l’ouverture des nouvelles catégories et leur affichage sur téléphone.
-- [x] Mettre « Since 2020 · Paris » et « Paris / World », et retirer « NO RULE ».
-- [x] Placer le GIF du chat en haut à gauche à côté du nom.
-- [x] Afficher entièrement « Allegra Magdalena Tattoo! » sur ordinateur sans chevauchement avec la photo.
-- [x] Agrandir le titre à une taille intermédiaire sans masquer le nom.
-- [x] Ajouter un menu déroulant Flash avec toutes les sous-catégories sur ordinateur et téléphone.
-- [x] Relier Book Now au questionnaire Tally, retirer Live atelier et relier Nouveaux flash à New flash.
-- [x] Vérifier les liens, le menu et la présentation sur ordinateur et téléphone.
-- [x] Rendre les 770 photos actuelles autonomes sur Vercel avec des fichiers statiques locaux et sans appels /api/public/photos/.
-- [x] Corriger le cadrage de la photo d’accueil sur téléphone pour montrer la tête.
-- [x] Rendre le GIF du chat autonome avec un fichier animé statique local.
-- [x] Remplacer Google Tag Manager par la balise officielle Google Analytics G-7SLJVH0VEN et vérifier son chargement.
+# Roadmap
+- [x] Masquer les noms de fichiers sur la page Tatouages
+- [ ] Admin : gestion des menus/sous-catégories Flash depuis la base
+- [ ] Admin : interface Blog (brouillon/publié) + page publique
+- [ ] Vercel : brancher la base en direct (variables à ajouter par l'utilisatrice)
