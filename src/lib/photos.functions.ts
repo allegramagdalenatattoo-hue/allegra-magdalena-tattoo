@@ -21,20 +21,11 @@ export const getPhotos = createServerFn({ method: "GET" })
     return rows.map((row) => ({ ...row, image_url: localPhotoUrl(row) }));
   });
 
-// Grants the admin role to the caller only when no admin exists yet (first account wins),
-// then reports whether the caller is an admin.
+// Reports whether the caller is an admin. Admin roles are granted only by the site owner.
 export const claimAdmin = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { count } = await supabaseAdmin
-      .from("user_roles")
-      .select("id", { count: "exact", head: true })
-      .eq("role", "admin");
-    if (!count) {
-      await supabaseAdmin.from("user_roles").insert({ user_id: context.userId, role: "admin" });
-    }
-    const { data: role } = await supabaseAdmin
+    const { data: role } = await context.supabase
       .from("user_roles")
       .select("id")
       .eq("user_id", context.userId)

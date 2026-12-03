@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Public gallery files can be signed" ON storage.objects;

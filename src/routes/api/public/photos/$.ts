@@ -10,8 +10,7 @@ const CONTENT_TYPES: Record<string, string> = {
   jpeg: "image/jpeg",
 };
 
-// Public read-through for the private "photos" bucket. Only admins can write
-// to the bucket, so every stored file is curated gallery content.
+// Public read-through for the private "photos" bucket, limited to files referenced by a photo row.
 export const Route = createFileRoute("/api/public/photos/$")({
   server: {
     handlers: {
@@ -21,6 +20,14 @@ export const Route = createFileRoute("/api/public/photos/$")({
           return new Response("Bad path", { status: 400 });
         }
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        // Only serve files that belong to a published gallery photo.
+        const { data: photo } = await supabaseAdmin
+          .from("photos")
+          .select("id")
+          .eq("storage_path", path)
+          .limit(1)
+          .maybeSingle();
+        if (!photo) return new Response("Not found", { status: 404 });
         const { data, error } = await supabaseAdmin.storage.from("photos").download(path);
         if (error || !data) {
           return new Response("Not found", { status: 404 });
