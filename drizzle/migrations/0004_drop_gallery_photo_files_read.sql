@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Gallery photo files are readable" ON storage.objects;

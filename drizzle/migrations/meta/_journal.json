@@ -29,6 +29,13 @@
       "when": 1796313517912,
       "tag": "0003_allow_reading_gallery_photo_files",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796485078593,
+      "tag": "0004_drop_gallery_photo_files_read",
+      "breakpoints": true
     }
   ]
 }
