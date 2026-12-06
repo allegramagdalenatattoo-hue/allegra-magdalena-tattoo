@@ -16,6 +16,14 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Photo } from "@/lib/photos";
 import { localPhotoUrl } from "@/lib/static-photo-catalog";
 
+const PHOTO_HOST = "https://allegra-magdalena-tattoo.lovable.app";
+// On other hosts (Vercel) the checked image route only exists on the published Lovable site.
+function adminPhotoUrl(photo: Photo) {
+  const url = localPhotoUrl(photo);
+  const onLovable = typeof window !== "undefined" && /lovable\.app$|localhost/.test(window.location.hostname);
+  return url.startsWith("/api/") && !onLovable ? `${PHOTO_HOST}${url}` : url;
+}
+
 const STATUSES = ["Disponible", "Réservé", "Vendu"];
 
 type Props = {
@@ -224,7 +232,7 @@ function SortableCard({
       className={`brutal-border bg-paper ${isDragging ? "opacity-60 rotate-2 z-30 relative" : ""}`}
     >
       <div className="relative aspect-[4/3] border-b-2 border-ink overflow-hidden bg-ink/5">
-        <img src={localPhotoUrl(photo)} alt={photo.title} className="w-full h-full object-cover" loading="lazy" />
+        <img src={adminPhotoUrl(photo)} alt={photo.title} className="w-full h-full object-cover" loading="lazy" />
         <button
           {...attributes}
           {...listeners}

@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Toaster } from "sonner";
 import { ExternalLink, LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { claimAdmin } from "@/lib/photos.functions";
 import { coverSection, flashSection } from "@/lib/photos";
 import { PhotoGrid } from "@/components/admin/PhotoGrid";
 import { CATEGORIES } from "@/lib/flash-data";
@@ -38,7 +37,19 @@ function AdminPage() {
   const queryClient = useQueryClient();
   const claim = useQuery({
     queryKey: ["claim-admin"],
-    queryFn: () => claimAdmin(),
+    // Checked from the browser so it also works on Vercel; the role table only shows a user their own roles.
+    queryFn: async () => {
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user) return { isAdmin: false };
+      const { data: role, error } = await supabase
+        .from("user_roles")
+        .select("id")
+        .eq("user_id", auth.user.id)
+        .eq("role", "admin")
+        .maybeSingle();
+      if (error) throw error;
+      return { isAdmin: Boolean(role) };
+    },
     staleTime: Infinity,
     retry: false,
   });
@@ -163,7 +174,7 @@ function AdminPage() {
           <div className="max-w-md brutal-border p-6 bg-paper">
             <h2 className="font-display uppercase text-3xl">Accès refusé</h2>
             <p className="mt-3 font-mono text-sm">
-              Ce compte n'est pas administrateur. Seul le premier compte créé obtient ce rôle.
+              Ce compte n'a pas les droits d'administration.
             </p>
           </div>
         )}

@@ -140,7 +140,7 @@ function AuthPage() {
           </form>
 
           <p className="mt-4 font-mono text-[10px] uppercase opacity-70">
-            Le premier compte créé devient administrateur du site.
+            Accès réservé à l'administratrice du site.
           </p>
         </div>
       </div>
